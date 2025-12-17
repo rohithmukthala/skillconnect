@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ workshop.title }} - Watch</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      font-size: 24px;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .back-btn:hover {
+      color: #ffffff;
+    }
+
+    .video-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 40px;
+    }
+
+    .video-player {
+      width: 100%;
+      height: auto;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(255, 193, 7, 0.2);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .instructor-info {
+      background-color: #1a1a40;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .instructor-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .instructor-details h3 {
+      color: #ffc107;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .instructor-details p {
+      color: #aaa;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .course-info {
+      background-color: #1a1a40;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .course-info h4 {
+      color: #ffc107;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .info-item {
+      background-color: #0a0f23;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid #ffc107;
+    }
+
+    .info-label {
+      color: #aaa;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      color: #ffc107;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .rating-section {
+      background-color: #1a1a40;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .rating-section h4 {
+      color: #ffc107;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .star-rating {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .star {
+      font-size: 32px;
+      color: #444;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .star:hover,
+    .star.active {
+      color: #ffc107;
+      transform: scale(1.1);
+    }
+
+    .rating-comment {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .rating-comment textarea {
+      flex: 1;
+      min-width: 250px;
+      background-color: #0a0f23;
+      border: 1px solid #2e3b55;
+      color: white;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'Segoe UI', sans-serif;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .rating-comment textarea::placeholder {
+      color: #666;
+    }
+
+    .rating-comment textarea:focus {
+      outline: none;
+      border-color: #ffc107;
+      box-shadow: 0 0 8px rgba(255, 193, 7, 0.3);
+    }
+
+    .btn-submit-rating {
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      height: fit-content;
+    }
+
+    .btn-submit-rating:hover {
+      background-color: #e0a800;
+    }
+
+    .rating-display {
+      background-color: #0a0f23;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .rating-display h6 {
+      color: #ffc107;
+      margin-bottom: 10px;
+    }
+
+    .rating-stars {
+      color: #ffc107;
+      margin-bottom: 5px;
+    }
+
+    .rating-text {
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .description-section {
+      background-color: #1a1a40;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .description-section h4 {
+      color: #ffc107;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .description-section p {
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .instructor-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rating-comment {
+        flex-direction: column;
+      }
+
+      .btn-submit-rating {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <a href="{{ url_for('student.my_courses') }}" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <div class="video-container">
+    
+   <!-- Video Player -->
+<div class="video-player">
+  {% if workshop.video_file %}
+    <video id="videoPlayer" controls style="width: 100%;">
+      <!-- FIXED: Correct path to uploaded video -->
+      <source src="/static/uploads/videos/{{ workshop.video_file }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  {% else %}
+    <div style="width: 100%; height: 400px; display: flex; align-items: center; justify-content: center; background: #000;">
+      <div style="text-align: center; color: #ffc107;">
+        <i class="bi bi-exclamation-circle" style="font-size: 48px;"></i>
+        <p style="margin-top: 10px;">No video available</p>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+    <!-- Instructor Info -->
+    <div class="instructor-info">
+      <div class="instructor-avatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div class="instructor-details">
+        <h3>{{ workshop.instructor.name }}</h3>
+        <p>Instructor</p>
+        {% if workshop.instructor.about %}
+          <p>{{ workshop.instructor.about }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Course Information -->
+    <div class="course-info">
+      <h4><i class="bi bi-info-circle"></i> Course Information</h4>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Duration</div>
+          <div class="info-value">{{ workshop.duration }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Level</div>
+          <div class="info-value">{{ workshop.level | title }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Category</div>
+          <div class="info-value">{{ workshop.category }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Status</div>
+          <div class="info-value">{{ enrollment.status | title }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course Description -->
+    <div class="description-section">
+      <h4><i class="bi bi-file-text"></i> About This Course</h4>
+      <p>{{ workshop.description }}</p>
+    </div>
+
+    <!-- Rating Section -->
+<div class="rating-section">
+  <h4><i class="bi bi-star-fill"></i> Rate This Course</h4>
+
+  <!-- Always show rating form or existing rating -->
+  <div id="ratingContainer">
+    <!-- Rating form will be shown here -->
+    {% if not existing_rating %}
+      <div class="star-rating" id="starRating">
+        <span class="star" data-rating="1"><i class="bi bi-star-fill"></i></span>
+        <span class="star" data-rating="2"><i class="bi bi-star-fill"></i></span>
+        <span class="star" data-rating="3"><i class="bi bi-star-fill"></i></span>
+        <span class="star" data-rating="4"><i class="bi bi-star-fill"></i></span>
+        <span class="star" data-rating="5"><i class="bi bi-star-fill"></i></span>
+      </div>
+
+      <form id="ratingForm" class="rating-comment">
+        <textarea id="comment" placeholder="Add a comment (optional)..."></textarea>
+        <button type="submit" class="btn-submit-rating">Submit Rating</button>
+      </form>
+    {% else %}
+      <div class="rating-display">
+        <h6>Your Rating:</h6>
+        <div class="rating-stars">
+          {% for i in range(1, existing_rating.rating + 1) %}
+            <i class="bi bi-star-fill"></i>
+          {% endfor %}
+          {% for i in range(existing_rating.rating + 1, 6) %}
+            <i class="bi bi-star"></i>
+          {% endfor %}
+        </div>
+        {% if existing_rating.comment %}
+          <div class="rating-text">
+            <strong>Your comment:</strong> {{ existing_rating.comment }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+  <script>
+    let selectedRating = 0;
+    const stars = document.querySelectorAll('.star');
+    const ratingForm = document.getElementById('ratingForm');
+
+    // Star rating interaction
+    if (stars.length > 0) {
+      stars.forEach(function(star) {
+        star.addEventListener('click', function() {
+          selectedRating = parseInt(this.getAttribute('data-rating'));
+          
+          // Highlight selected stars
+          stars.forEach(function(s) {
+            if (parseInt(s.getAttribute('data-rating')) <= selectedRating) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+        });
+
+        star.addEventListener('mouseover', function() {
+          const hoverRating = parseInt(this.getAttribute('data-rating'));
+          stars.forEach(function(s) {
+            if (parseInt(s.getAttribute('data-rating')) <= hoverRating) {
+              s.style.color = '#ffc107';
+            } else {
+              s.style.color = '#444';
+            }
+          });
+        });
+      });
+
+      const starRatingDiv = document.getElementById('starRating');
+      if (starRatingDiv) {
+        starRatingDiv.addEventListener('mouseout', function() {
+          stars.forEach(function(s) {
+            if (s.classList.contains('active')) {
+              s.style.color = '#ffc107';
+            } else {
+              s.style.color = '#444';
+            }
+          });
+        });
+      }
+    }
+
+    // Submit rating
+    if (ratingForm) {
+      ratingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (selectedRating === 0) {
+          alert('Please select a rating');
+          return;
+        }
+
+        const comment = document.getElementById('comment').value;
+        const workshopId = '{{ workshop.id }}';
+
+        fetch('/student/submit-rating', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            workshop_id: workshopId,
+            rating: selectedRating,
+            comment: comment
+          })
+        })
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          if (data.success) {
+            alert('Rating submitted successfully!');
+            location.reload();
+          } else {
+            alert('Error: ' + data.message);
+          }
+        })
+        .catch(function(error) {
+          console.error('Error:', error);
+          alert('Error submitting rating');
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

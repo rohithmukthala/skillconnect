@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate - SkillConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000c24 0%, #0a0a23 100%);
+      color: white;
+      font-family: 'Georgia', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .certificate-container {
+      max-width: 900px;
+      width: 100%;
+      background: linear-gradient(135deg, #fefef0 0%, #fffcf0 100%);
+      border: 8px solid #ffc107;
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      text-align: center;
+      color: #000c24;
+    }
+
+    .certificate-container::before {
+      content: '✓';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffc107;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .cert-header {
+      margin-bottom: 30px;
+    }
+
+    .cert-title {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ffc107;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .cert-subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      font-style: italic;
+    }
+
+    .cert-divider {
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffc107, transparent);
+      margin: 20px auto;
+    }
+
+    .cert-body {
+      margin-bottom: 30px;
+    }
+
+    .cert-text {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .cert-recipient {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ff9800;
+      margin: 20px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cert-workshop {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffc107;
+      margin: 20px 0;
+    }
+
+    .cert-footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px dashed #ccc;
+    }
+
+    .cert-footer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 15px;
+    }
+
+    .cert-footer-item {
+      text-align: center;
+    }
+
+    .cert-footer-label {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .cert-footer-value {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #000c24;
+    }
+
+    .cert-footer-company {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffc107;
+      margin-top: 20px;
+    }
+
+    .actions-bar {
+      margin-top: 30px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      background-color: #ffc107;
+      color: #000c24;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+      background-color: #e0a800;
+      transform: scale(1.05);
+    }
+
+    .btn-back {
+      background-color: #555;
+      color: white;
+    }
+
+    .btn-back:hover {
+      background-color: #666;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .actions-bar {
+        display: none;
+      }
+
+      .certificate-container {
+        box-shadow: none;
+        border-width: 1px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .certificate-container {
+        padding: 30px;
+      }
+
+      .cert-title {
+        font-size: 1.8rem;
+      }
+
+      .cert-recipient {
+        font-size: 1.5rem;
+      }
+
+      .cert-workshop {
+        font-size: 1.2rem;
+      }
+
+      .cert-footer-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="certificate-container">
+    <!-- Header -->
+    <div class="cert-header">
+      <div class="cert-title">CERTIFICATE</div>
+      <div class="cert-subtitle">of Completion</div>
+      <div class="cert-divider"></div>
+    </div>
+
+    <!-- Body -->
+    <div class="cert-body">
+      <div class="cert-text">This is proudly presented to</div>
+      
+      <div class="cert-recipient">
+        {{ certificate.student.name }}
+      </div>
+
+      <div class="cert-text">For successfully completing the course</div>
+
+      <div class="cert-workshop">
+        {{ certificate.workshop.title }}
+      </div>
+
+      <div class="cert-text">
+        Conducted by {{ certificate.workshop.instructor.name }}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="cert-footer">
+      <div class="cert-footer-row">
+        <div class="cert-footer-item">
+          <div class="cert-footer-label">Certificate Code</div>
+          <div class="cert-footer-value">{{ certificate.certificate_code }}</div>
+        </div>
+        <div class="cert-footer-item">
+          <div class="cert-footer-label">Issued On</div>
+          <div class="cert-footer-value">{{ certificate.issued_date.strftime('%d %B %Y') }}</div>
+        </div>
+      </div>
+      <div class="cert-footer-company">SkillConnect</div>
+      <div class="cert-footer-label">Professional Learning Platform</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-bar">
+      <button class="btn-action" onclick="window.print()">
+        <i class="bi bi-printer"></i> Print
+      </button>
+      <a href="{{ url_for('student.download_certificate', certificate_id=certificate.id) }}" class="btn-action">
+        <i class="bi bi-download"></i> Download PDF
+      </a>
+      <a href="{{ url_for('student.certificates') }}" class="btn-action btn-back">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

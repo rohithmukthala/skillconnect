@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instructor Workshops</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #000c24;
+      color: white;
+      padding-top: 40px;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .workshops-section {
+      background: linear-gradient(145deg, #000c24, #001030);
+      border-radius: 20px;
+      padding: 40px 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #2e3b55;
+      padding-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-weight: 600;
+      font-size: 26px;
+      margin: 0;
+      color:#ffc107;
+    }
+
+    .search-bar {
+      position: relative;
+    }
+
+    .search-bar input {
+      border-radius: 30px;
+      padding-left: 40px;
+      background-color: #ffc107;  
+      border: none;
+      color: black;
+      width: 250px;
+    }
+
+    .search-bar input::placeholder {
+      color: black;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: black;
+    }
+
+    .dashboard-card {
+      background-color: #001030;
+      border: none;
+      border-radius: 20px;
+      padding: 30px;
+      height: 100%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .dashboard-card h5 {
+      color: #ffc107;
+      margin-bottom: 15px;
+    }
+
+    .workshop-info {
+      font-size: 14px;
+      color: #bbb;
+      margin: 8px 0;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 34px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+      z-index: 1100;
+      cursor: pointer;
+    }
+
+    .floating-btn:hover {
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    .modal-content {
+      background-color: #001030;
+      color: white;
+      border: 1px solid #2e3b55;
+    }
+
+    .modal-header, .modal-footer {
+      border-color: #2e3b55;
+    }
+
+    .modal-body input,
+    .modal-body textarea,
+    .modal-body select {
+      background-color: #0a0f23;
+      color: white;
+      border: 1px solid #2e3b55;
+    }
+
+    .modal-body input:focus,
+    .modal-body textarea:focus,
+    .modal-body select:focus {
+      background-color: #0a0f23;
+      color: white;
+      border-color: #ffc107;
+      box-shadow: 0 0 8px #ffc107;
+    }
+
+    .modal-body input::placeholder,
+    .modal-body textarea::placeholder {
+      color: #666;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 1.5rem;
+      color: #ffc107;
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    .home-button:hover {
+      color: #ffffff;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    .btn-warning {
+      background-color: #ffc107 !important;
+      color: black !important;
+    }
+
+    .btn-warning:hover {
+      background-color: #e0a800 !important;
+    }
+
+    .topic-input {
+      background-color: #0a0f23;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #2e3b55;
+      margin-bottom: 12px;
+    }
+
+    .topic-input input {
+      margin-bottom: 8px;
+    }
+
+    .btn-add-topic {
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .btn-add-topic:hover {
+      background-color: #666;
+    }
+
+    .no-workshops {
+      text-align: center;
+      color: #bbb;
+      padding: 40px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+ 
+
+  <a href="{{ url_for('instructor.dashboard') }}" class="home-button">
+    <i class="bi bi-house-fill"></i>
+  </a>
+
+  <div class="container workshops-section">
+    <div class="section-header">
+      <h2><i class="bi bi-gear-fill"></i> Manage Workshops</h2>
+      <div class="search-bar">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Search workshops..." onkeyup="filterWorkshops()">
+      </div>
+    </div>
+
+    <div class="row g-4" id="workshopsList">
+      {% if workshops %}
+        {% for workshop in workshops %}
+          <div class="col-md-4 workshop-card" data-workshop-title="{{ workshop.title.lower() }}">
+            <div class="dashboard-card">
+              <h5>{{ workshop.title }}</h5>
+              <p style="color: #ccc; font-size: 14px;">{{ workshop.description[:100] }}...</p>
+              <div class="workshop-info">
+                <strong>Category:</strong> {{ workshop.category }}
+              </div>
+              <div class="workshop-info">
+                <strong>Level:</strong> {{ workshop.level | title }}
+              </div>
+              <div class="workshop-info">
+                <strong>Duration:</strong> {{ workshop.duration }}
+              </div>
+              <div class="workshop-info">
+                <strong>Type:</strong> {{ workshop.session_type | title }}
+              </div>
+              <div class="workshop-info">
+                <strong>Video Link:</strong> 
+                {% if workshop.video_link %}
+                  <a href="{{ workshop.video_link }}" target="_blank" style="color: #ffc107;">View Video</a>
+                {% else %}
+                  <span style="color: #999;">No video</span>
+                {% endif %}
+              </div>
+              <div class="workshop-info">
+                <strong>Students Enrolled:</strong> {{ workshop.enrollments | length }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-12">
+          <p class="no-workshops">No workshops created yet. Click the + button to create one.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Floating Button -->
+  <button class="floating-btn" data-bs-toggle="modal" data-bs-target="#uploadWorkshopModal">
+    <i class="bi bi-plus"></i>
+  </button>
+
+  <!-- Modal -->
+  <div class="modal fade" id="uploadWorkshopModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-upload"></i> Create New Workshop</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        
+        <div class="modal-body">
+          <form id="workshopForm" action="{{ url_for('instructor.create_workshop') }}" method="POST" enctype="multipart/form-data">
+            
+            <!-- Workshop Title -->
+            <div class="mb-3">
+              <label class="form-label">Workshop Title <span style="color: #ff6b6b;">*</span></label>
+              <input 
+                type="text" 
+                class="form-control" 
+                name="title" 
+                placeholder="e.g., Python for Beginners" 
+                required
+              >
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label">Description <span style="color: #ff6b6b;">*</span></label>
+              <textarea 
+                class="form-control" 
+                name="description" 
+                rows="3" 
+                placeholder="What is this workshop about?" 
+                required
+              ></textarea>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+              <label class="form-label">Category <span style="color: #ff6b6b;">*</span></label>
+              <select class="form-control" name="category" required>
+                <option value="">Choose Category...</option>
+                <option value="Python">Python</option>
+                <option value="Web Development">Web Development</option>
+                <option value="UI/UX">UI/UX Design</option>
+                <option value="Photography">Photography</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Design">Graphic Design</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Level and Duration Row -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Level <span style="color: #ff6b6b;">*</span></label>
+                <select class="form-control" name="level" required>
+                  <option value="">Choose Level...</option>
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Duration <span style="color: #ff6b6b;">*</span></label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  name="duration" 
+                  placeholder="e.g., 2 hours, 4 weeks" 
+                  required
+                >
+              </div>
+            </div>
+
+            <!-- Session Type -->
+            <div class="mb-3">
+              <label class="form-label">Session Type <span style="color: #ff6b6b;">*</span></label>
+              <select class="form-control" name="session_type" required>
+                <option value="">Choose Type...</option>
+                <option value="live">Live Session</option>
+                <option value="recorded">Recorded Session</option>
+              </select>
+            </div>
+
+            <!-- Video Options -->
+<div class="mb-3">
+  <label class="form-label">Video Content</label>
+  <p style="color: #aaa; font-size: 14px;">Choose: Upload a video file OR provide an external link (YouTube/Vimeo)</p>
+  
+  <!-- Video Link Option -->
+  <div class="mb-3">
+    <label class="form-label">External Video Link</label>
+    <input 
+      type="url" 
+      class="form-control" 
+      name="video_link" 
+      placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
+    >
+    <small style="color: #aaa; display: block; margin-top: 5px;">Enter YouTube, Vimeo, or any video platform link.</small>
+  </div>
+
+  <!-- Video File Upload Option -->
+  <div class="mb-3">
+    <label class="form-label">OR Upload Video File</label>
+    <input 
+      type="file" 
+      class="form-control" 
+      name="video_file" 
+      accept=".mp4,.avi,.mov,.mkv,.webm"
+    >
+    <small style="color: #aaa; display: block; margin-top: 5px;">Supported formats: MP4, AVI, MOV, MKV, WebM (Max 500MB)</small>
+  </div>
+</div>
+
+            <!-- Topics Section -->
+            <div class="mb-3">
+              <label class="form-label">Topics Included</label>
+              <p style="color: #aaa; font-size: 14px;">Add topics/modules for this workshop</p>
+              
+              <div id="topicsContainer">
+                <div class="topic-input">
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    name="topic_title_1" 
+                    placeholder="Topic 1 title"
+                  >
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    name="topic_duration_1" 
+                    placeholder="Duration (e.g., 30 mins)"
+                  >
+                </div>
+              </div>
+              
+              <button type="button" class="btn-add-topic" onclick="addTopicField()">
+                + Add Another Topic
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-warning" form="workshopForm">
+            <i class="bi bi-upload"></i> Create Workshop
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let topicCount = 1;
+
+    // Add new topic field
+    function addTopicField() {
+      topicCount++;
+      const container = document.getElementById('topicsContainer');
+      
+      const newTopic = document.createElement('div');
+      newTopic.className = 'topic-input';
+      newTopic.innerHTML = `
+        <input 
+          type="text" 
+          class="form-control" 
+          name="topic_title_${topicCount}" 
+          placeholder="Topic ${topicCount} title"
+        >
+        <input 
+          type="text" 
+          class="form-control" 
+          name="topic_duration_${topicCount}" 
+          placeholder="Duration (e.g., 30 mins)"
+        >
+      `;
+      
+      container.appendChild(newTopic);
+    }
+
+    // Search workshops
+    function filterWorkshops() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const workshops = document.querySelectorAll('.workshop-card');
+      
+      workshops.forEach(workshop => {
+        const title = workshop.getAttribute('data-workshop-title');
+        if (title.includes(searchTerm)) {
+          workshop.style.display = 'block';
+        } else {
+          workshop.style.display = 'none';
+        }
+      });
+    }
+
+    // Clear form when modal closes
+    const modal = document.getElementById('uploadWorkshopModal');
+    modal.addEventListener('hidden.bs.modal', function() {
+      document.getElementById('workshopForm').reset();
+      // Reset topics to 1
+      topicCount = 1;
+      const container = document.getElementById('topicsContainer');
+      container.innerHTML = `
+        <div class="topic-input">
+          <input 
+            type="text" 
+            class="form-control" 
+            name="topic_title_1" 
+            placeholder="Topic 1 title"
+          >
+          <input 
+            type="text" 
+            class="form-control" 
+            name="topic_duration_1" 
+            placeholder="Duration (e.g., 30 mins)"
+          >
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>

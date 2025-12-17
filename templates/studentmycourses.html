@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Courses</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-top: 80px;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-btn:hover {
+      color: #ffffff;
+    }
+
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      color: #ffc107;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .search-bar {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-bar input {
+      border-radius: 25px;
+      padding-left: 35px;
+      background-color: #ffc107;
+      border: none;
+      color: black;
+      height: 40px;
+      font-weight: 500;
+      width: 100%;
+    }
+
+    .search-bar input::placeholder {
+      color: black;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: black;
+    }
+
+    .course-card {
+      background-color: #1a1a40;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .course-header {
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      padding: 18px;
+      color: white;
+    }
+
+    .course-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .course-instructor {
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+
+    .course-body {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .description {
+      background-color: #0a0f23;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      color: #ddd;
+      line-height: 1.4;
+      font-size: 0.85rem;
+      flex-grow: 1;
+    }
+
+    .course-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .info-item {
+      background-color: #0a0f23;
+      padding: 8px;
+      border-radius: 6px;
+      border-left: 2px solid #ffc107;
+    }
+
+    .info-label {
+      color: #aaa;
+      font-size: 10px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      color: #ffc107;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .status-section {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      background-color: #0a0f23;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    .status-badge.enrolled {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .status-badge.inprogress {
+      background-color: #17a2b8;
+      color: white;
+    }
+
+    .status-badge.completed {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn-watch {
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s ease;
+      font-size: 0.85rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-watch:hover {
+      background-color: #e0a800;
+      text-decoration: none;
+      color: black;
+    }
+
+    .btn-watch:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .no-courses {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+      grid-column: 1 / -1;
+    }
+
+    .no-courses-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    .no-courses-text {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .no-courses-subtext {
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    @media (max-width: 768px) {
+      .header-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .search-bar {
+        width: 100%;
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Home Button -->
+  <a href="{{ url_for('student.dashboard') }}" class="home-btn">
+    <i class="bi bi-house-fill"></i>
+  </a>
+
+  <!-- Header with Title and Search -->
+  <div class="header-section">
+    <h1 class="page-title">
+      <i class="bi bi-collection-play-fill"></i> My Courses
+    </h1>
+    <div class="search-bar">
+      <i class="bi bi-search"></i>
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search courses..." 
+        onkeyup="searchCourses()"
+      >
+    </div>
+  </div>
+
+  <!-- Courses Grid -->
+  {% if my_courses %}
+    <div class="courses-grid">
+      {% for item in my_courses %}
+        <div class="course-card-wrapper" data-course-name="{{ item.workshop.title.lower() }}">
+          <div class="course-card">
+            <!-- Course Header with Title -->
+            <div class="course-header">
+              <h2 class="course-title">{{ item.workshop.title }}</h2>
+              <p class="course-instructor">
+                <i class="bi bi-person-fill"></i> {{ item.instructor.name }}
+              </p>
+            </div>
+
+            <!-- Course Body -->
+            <div class="course-body">
+              
+              <!-- Description -->
+              <div class="description">
+                {{ item.workshop.description[:60] }}...
+              </div>
+
+              <!-- Course Info Grid -->
+              <div class="course-info">
+                <div class="info-item">
+                  <div class="info-label">Duration</div>
+                  <div class="info-value">{{ item.workshop.duration }}</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Level</div>
+                  <div class="info-value">{{ item.workshop.level | title }}</div>
+                </div>
+              </div>
+
+              <!-- Status Section -->
+              <div class="status-section">
+                <span class="status-badge {{ item.enrollment.status }}">
+                  {% if item.enrollment.status == 'enrolled' %}
+                    <i class="bi bi-bookmark-fill"></i> Enrolled
+                  {% elif item.enrollment.status == 'in_progress' %}
+                    <i class="bi bi-hourglass-split"></i> Progress
+                  {% else %}
+                    <i class="bi bi-check-circle-fill"></i> Done
+                  {% endif %}
+                </span>
+              </div>
+
+              <!-- Watch Button - FIXED -->
+{% if item.workshop.video_link %}
+  <!-- If it's an external link, open in new tab -->
+  <a href="{{ item.workshop.video_link }}" target="_blank" class="btn-watch">
+    <i class="bi bi-play-fill"></i> Watch Video
+  </a>
+{% elif item.workshop.video_file %}
+  <!-- If it's an uploaded file, go to video player page -->
+  <a href="{{ url_for('student.watch_video', workshop_id=item.workshop.id) }}" class="btn-watch">
+    <i class="bi bi-play-fill"></i> Watch Video
+  </a>
+{% else %}
+  <!-- No video available -->
+  <button class="btn-watch" disabled>
+    <i class="bi bi-lock-fill"></i> No Video
+  </button>
+{% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <!-- No Courses Message -->
+    <div class="no-courses">
+      <div class="no-courses-icon">
+        <i class="bi bi-inbox"></i>
+      </div>
+      <p class="no-courses-text">You haven't enrolled in any courses yet</p>
+      <p class="no-courses-subtext">
+        <a href="{{ url_for('student.workshops') }}" style="color: #ffc107; text-decoration: underline;">
+          Explore workshops and enroll now
+        </a>
+      </p>
+    </div>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function searchCourses() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const courses = document.querySelectorAll('.course-card-wrapper');
+      
+      courses.forEach(course => {
+        const courseName = course.getAttribute('data-course-name');
+        if (courseName.includes(searchTerm)) {
+          course.style.display = 'block';
+        } else {
+          course.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

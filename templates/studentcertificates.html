@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Certificates - SkillConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      padding-top: 80px;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      font-size: 28px;
+      text-decoration: none;
+    }
+
+    .home-btn:hover {
+      color: #fff;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      color: #ffc107;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header-section p {
+      color: #aaa;
+      font-size: 1.1rem;
+    }
+
+    .container-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .certificate-card {
+      background: linear-gradient(135deg, #1a1a40 0%, #0a0f23 100%);
+      border: 2px solid #ffc107;
+      border-radius: 15px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(255, 193, 7, 0.3);
+    }
+
+    .certificate-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #ffc107, #ff9800);
+    }
+
+    .cert-icon {
+      font-size: 3rem;
+      color: #ffc107;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .cert-workshop-name {
+      color: #ffc107;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .cert-details {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .cert-code {
+      background-color: #000c24;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border-left: 3px solid #ffc107;
+      font-size: 0.85rem;
+      color: #ddd;
+    }
+
+    .cert-code-label {
+      color: #888;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .cert-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-view {
+      flex: 1;
+      background-color: #ffc107;
+      color: #000c24;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .btn-view:hover {
+      background-color: #e0a800;
+      transform: scale(1.02);
+    }
+
+    .btn-download {
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-download:hover {
+      background-color: #666;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      color: #ffc107;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .header-section h1 {
+        font-size: 1.8rem;
+      }
+
+      .certificates-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="{{ url_for('student.dashboard') }}" class="home-btn">
+    <i class="bi bi-house-fill"></i>
+  </a>
+
+  <div class="container-main">
+    <div class="header-section">
+      <h1><i class="bi bi-award"></i> My Certificates</h1>
+      <p>Your achievements and completed workshops</p>
+    </div>
+
+    {% if certificates %}
+      <div class="certificates-grid">
+        {% for cert in certificates %}
+          <div class="certificate-card">
+            <div class="cert-icon">
+              <i class="bi bi-award-fill"></i>
+            </div>
+            <div class="cert-workshop-name">{{ cert.workshop.title }}</div>
+            <div class="cert-details">
+              by {{ cert.workshop.instructor.name }}
+            </div>
+            <div class="cert-code">
+              <div class="cert-code-label">Certificate Code</div>
+              <div style="font-size: 1rem; color: #ffc107; font-weight: 700; margin-top: 5px;">
+                {{ cert.certificate_code }}
+              </div>
+            </div>
+            <div class="cert-details">
+              <i class="bi bi-calendar-event"></i> {{ cert.issued_date.strftime('%d %b %Y') }}
+            </div>
+            <div class="cert-actions">
+              <a href="{{ url_for('student.view_certificate', certificate_id=cert.id) }}" class="btn-view">
+                <i class="bi bi-eye"></i> View
+              </a>
+              <a href="{{ url_for('student.download_certificate', certificate_id=cert.id) }}" class="btn-download" title="Download PDF">
+                <i class="bi bi-download"></i>
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">
+          <i class="bi bi-award"></i>
+        </div>
+        <h3>No Certificates Yet</h3>
+        <p>Complete workshops and get your certificates!</p>
+        <p><a href="{{ url_for('student.workshops') }}" style="color: #ffc107; text-decoration: underline;">Browse Workshops</a></p>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkillConnect | Choose Your Role</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: #000c24;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container-custom {
+      padding: 60px 20px;
+      max-width: 1000px;
+    }
+
+    .heading {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #ffc107;
+      margin-bottom: 20px;
+    }
+
+    .subtext {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 60px;
+      line-height: 1.6;
+    }
+
+    .btn-role {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffc107, #fff8dc);
+      color: #000c24;
+      font-size: 1.4rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-role:hover {
+      transform: scale(1.1);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.6);
+      background: #ffd700;
+    }
+
+    a {
+      text-decoration: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .btn-role {
+        width: 160px;
+        height: 160px;
+        font-size: 1.1rem;
+      }
+
+      .heading {
+        font-size: 2.2rem;
+      }
+
+      .subtext {
+        font-size: 1rem;
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+     <div style="position: absolute; top: 0; left: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(0 0, 30% 50%, 0 100%); z-index: 0;"></div>
+  <div style="position: absolute; top: 0; right: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(100% 0, 70% 50%, 100% 100%); z-index: 0;"></div>
+
+
+  <div class="container container-custom">
+    <h1 class="heading">Choose Your Path</h1>
+    <p class="subtext">
+      Welcome to <strong>SkillConnect</strong> – where learning and teaching converge. Whether you're ready to grow your knowledge or guide others, begin by choosing your role.
+    </p>
+
+    <div class="row justify-content-center g-5">
+      <div class="col-md-6 d-flex justify-content-center">
+       <a href="{{ url_for('auth.student_login') }}"><button class="btn-role">Student</button></a>
+      </div>
+      <div class="col-md-6 d-flex justify-content-center">
+       <a href="{{ url_for('auth.instructor_login') }}"><button class="btn-role">Instructor</button></a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

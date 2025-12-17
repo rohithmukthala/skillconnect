@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+
+  <style>
+    body {
+      background-color: #000c24;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px 20px;
+    }
+
+    .profile-container {
+      max-width: 700px;
+      margin: auto;
+      background-color: #001030;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .profile-header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #ffc107;
+      object-fit: cover;
+    }
+
+    .profile-header h2 {
+      color: #ffc107;
+      margin: 0;
+    }
+
+    .profile-form .form-label {
+      color: #ffc107;
+      font-weight: 500;
+    }
+
+    .profile-form input,
+    .profile-form textarea {
+      background-color: #000c24;
+      border: 1px solid #2e3b55;
+      color: white;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .profile-form input::placeholder,
+    .profile-form textarea::placeholder {
+      color: #888;
+    }
+
+    .profile-form input:focus,
+    .profile-form textarea:focus {
+      background-color: #001030;
+      color: white;
+      border-color: #ffc107;
+      outline: none;
+      box-shadow: 0 0 8px #ffc107;
+    }
+
+    .profile-form input:disabled {
+      background-color: #000c24;
+      color: #aaa;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    .btn-save {
+      background-color: #ffc107;
+      color: black;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-save:hover {
+      transform: scale(1.05);
+      background-color: #e0a800;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      text-decoration: none;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .home-btn:hover {
+      color: #ffffff;
+    }
+
+    .picture-upload-section {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: #0a0f23;
+      border-radius: 10px;
+    }
+
+    .picture-preview {
+      flex-shrink: 0;
+    }
+
+    .picture-preview img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #ffc107;
+      object-fit: cover;
+    }
+
+    .picture-controls {
+      flex-grow: 1;
+    }
+
+    .picture-controls button {
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .picture-controls button:hover {
+      background-color: #e0a800;
+    }
+
+    .picture-info {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 8px;
+    }
+
+    #profilePicInput {
+      display: none;
+    }
+
+    @media(max-width: 576px) {
+      .profile-header {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .picture-upload-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Home Button -->
+  <a href="{{ url_for('student.dashboard') }}" class="home-btn">
+    <i class="bi bi-house-fill"></i>
+  </a>
+
+  <div class="profile-container">
+    <!-- Profile Header with Name -->
+    <div class="profile-header">
+      <img id="profilePicPreview" src="https://via.placeholder.com/120" alt="Profile Picture">
+      <div>
+        <h2 id="profileName">Loading...</h2>
+        <p id="profileEmail" style="color: #aaa; margin: 0;">Email</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary mb-4">
+
+    <!-- Profile Picture Upload Section -->
+    <div class="picture-upload-section">
+      <div class="picture-preview">
+        <img id="picturePreview" src="https://via.placeholder.com/100" alt="Profile">
+      </div>
+      <div class="picture-controls">
+        <button type="button" onclick="document.getElementById('profilePicInput').click();">
+          <i class="bi bi-camera-fill"></i> Change Picture
+        </button>
+        <div class="picture-info">
+          JPG, PNG, GIF (Max 5MB)
+        </div>
+        <input 
+          type="file" 
+          id="profilePicInput" 
+          accept="image/*"
+          onchange="previewImage(event)"
+        >
+      </div>
+    </div>
+
+    <!-- Profile Form -->
+    <form class="profile-form" method="POST" enctype="multipart/form-data">
+      
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name *</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          name="fullName"
+          id="fullName"
+          required
+        >
+      </div>
+
+      <!-- Email (Read-only) -->
+      <div class="mb-3">
+        <label class="form-label">Email *</label>
+        <input 
+          type="email" 
+          class="form-control" 
+          id="email"
+          disabled
+        >
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="mb-3">
+        <label class="form-label">Date of Birth</label>
+        <input 
+          type="date" 
+          class="form-control" 
+          name="dob"
+          id="dob"
+        >
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input 
+          type="tel" 
+          class="form-control" 
+          name="phone"
+          id="phone"
+          placeholder="Enter phone number"
+        >
+      </div>
+
+      <!-- About You -->
+      <div class="mb-3">
+        <label class="form-label">About You</label>
+        <textarea 
+          class="form-control" 
+          name="about"
+          id="about"
+          rows="3"
+          placeholder="Tell us about yourself..."
+        ></textarea>
+      </div>
+
+      <!-- Hidden file input for form submission -->
+      <input type="file" name="profilePic" id="profilePicForForm" accept="image/*" style="display: none;">
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-save w-100">
+        <i class="bi bi-check-circle"></i> Save Changes
+      </button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Preview selected image
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('picturePreview').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        
+        // Copy file to form's hidden input
+        document.getElementById('profilePicForForm').files = event.target.files;
+      }
+    }
+
+    // Load user data from database when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      const userData = {
+        name: "{{ user.name }}",
+        email: "{{ user.email }}",
+        dob: "{{ user.dob if user.dob else '' }}",
+        phone: "{{ user.phone if user.phone else '' }}",
+        about: "{{ user.about if user.about else '' }}",
+        profilePic: "{{ user.profile_pic if user.profile_pic else '' }}"
+      };
+      
+      // Fill form fields with user data
+      document.getElementById('fullName').value = userData.name;
+      document.getElementById('email').value = userData.email;
+      document.getElementById('dob').value = userData.dob;
+      document.getElementById('phone').value = userData.phone;
+      document.getElementById('about').value = userData.about;
+      
+      // Update profile header
+      document.getElementById('profileName').innerText = userData.name;
+      document.getElementById('profileEmail').innerText = userData.email;
+      
+      // Load profile picture if exists
+      if (userData.profilePic) {
+        const picUrl = '/static/uploads/profiles/' + userData.profilePic;
+        document.getElementById('profilePicPreview').src = picUrl;
+        document.getElementById('picturePreview').src = picUrl;
+      }
+    });
+  </script>
+
+</body>
+</html>

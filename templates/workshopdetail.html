@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ workshop.title }} - SkillConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #ffffff;
+      padding-top: 40px;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      text-decoration: none;
+      font-size: 28px;
+    }
+
+    .container-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .workshop-header {
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      padding: 40px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .workshop-header h1 {
+      color: white;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .content-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .content-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-section {
+      background-color: #1a1a40;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .workshop-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .btn-video {
+      background-color: #ffc107;
+      color: black;
+      padding: 12px 24px;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .btn-video:hover {
+      background-color: #e0a800;
+    }
+
+    .right-section {
+      background-color: #1a1a40;
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .section-title {
+      color: #ffc107;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .topic-item {
+      background-color: #0a0f23;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border-left: 4px solid #ffc107;
+    }
+
+    .topic-title {
+      color: #ffc107;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .topic-duration {
+      color: #bbb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="{{ url_for('student.workshops') }}" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <div class="container-main">
+    
+    <div class="workshop-header">
+      <h1>{{ workshop.title }}</h1>
+      <p>by {{ workshop.instructor.name }}</p>
+    </div>
+
+    {% if enrollment %}
+      <div class="content-row">
+        <div class="left-section">
+          <div class="workshop-image">
+            <i class="bi bi-play-circle"></i>
+          </div>
+          <p style="color: #bbb;">{{ workshop.description }}</p>
+          {% if workshop.video_link %}
+            <a href="{{ workshop.video_link }}" target="_blank" class="btn-video">
+              <i class="bi bi-play"></i> Watch Video
+            </a>
+          {% else %}
+            <p style="color: #999; margin-top: 20px;">Video link coming soon</p>
+          {% endif %}
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">📚 Topics Covered</div>
+          {% if workshop.topics %}
+            {% for topic in workshop.topics %}
+              <div class="topic-item">
+                <div class="topic-title">{{ topic.title }}</div>
+                <div class="topic-duration">⏱️ {{ topic.duration }}</div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p style="color: #bbb;">No topics added yet</p>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div style="background-color: #1a1a40; border-radius: 10px; padding: 30px; text-align: center;">
+        <h3>You're not enrolled yet</h3>
+        <p style="color: #bbb; margin: 15px 0;">Enroll now to access the video and topics</p>
+        <form action="{{ url_for('student.enroll_workshop', workshop_id=workshop.id) }}" method="POST" style="display: inline;">
+          <button type="submit" style="background-color: #ffc107; color: black; padding: 12px 24px; font-weight: 600; border-radius: 6px; border: none; cursor: pointer;">
+            Enroll Now
+          </button>
+        </form>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

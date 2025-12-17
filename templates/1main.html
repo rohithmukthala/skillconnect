@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skill Connect</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f2f5;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: #010c21;
+      padding: 30px 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      position: fixed;
+      width:100%;
+      top: 0;
+      left:0;
+      z-index: 1000;
+    }
+    
+
+    .navbar-custom::before,
+    .navbar-custom::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      background: linear-gradient(to bottom, #e6b800, #ffd700);
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    .navbar-custom::before {
+      left: 0;
+      clip-path: polygon(0 0, 30% 50%, 0 100%);
+    }
+
+    .navbar-custom::after {
+      right: 0;
+      clip-path: polygon(100% 0, 70% 50%, 100% 100%);
+    }
+
+    .navbar .container {
+      position: relative;
+      z-index: 10;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #ffffff !important;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: #ffffff !important;
+      margin-right: 20px;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ffc107;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-login {
+      background-color: #ffc107;
+      border: none;
+      color: #000c24;
+      font-weight: bold;
+      padding: 6px 16px;
+      border-radius: 20px;
+      transition: 0.3s ease
+    }
+
+    .btn-login:hover {
+      background-color: #e0a800;
+    }
+
+
+    /* Hero Section */
+    .hero {
+      background-color: #000c24;
+      color: white;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text h1 {
+      font-size: 3.7rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 15px auto 0;
+      text-align: center;
+    }
+
+    .circle-img {
+      width: 500px;
+      height: 325px;
+      object-fit: cover;
+      border-radius: 60%;
+      margin: 10px;
+      border: 5px solid #000c24;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero::after,
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      background: linear-gradient(to bottom, #e6b800, #ffd700);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .hero::after {
+      right: 0;
+      clip-path: polygon(100% 0, 70% 50%, 100% 100%);
+    }
+
+    .hero::before {
+      left: 0;
+      clip-path: polygon(0 0, 30% 50%, 0 100%);
+    }
+    /*image scroll section*/
+    .image-marquee-section {
+  background-color: #000c24;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+}
+
+.marquee-strip {
+  animation: scroll-left 45s linear infinite;
+}
+
+.image-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 250px;
+  height: 360px; /* increased height */
+  overflow: hidden;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  color: white;
+  background: black; /* No shadow or background */
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.px;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+    /* How It Works Section */
+    .how-it-works {
+      background-color: #000c24;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-it-works::before,
+    .how-it-works::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      background: linear-gradient(to bottom, #e6b800, #ffd700);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .how-it-works::before {
+      left: 0;
+      clip-path: polygon(0 0, 30% 50%, 0 100%);
+    }
+
+    .how-it-works::after {
+      right: 0;
+      clip-path: polygon(100% 0, 70% 50%, 100% 100%);
+    }
+
+    /* How It Works Cards */
+    .card-hover {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .card-hover img {
+      transition: transform 0.4s ease;
+    }
+
+    .card-hover:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-hover .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .card-hover .card-body {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      color: white;
+    }
+
+    .card-hover .extra-text {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.4s ease;
+    }
+
+    .card-hover:hover .extra-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1, .hero-text p {
+        text-align: center;
+      }
+      .circle-img {
+        margin: 15px auto;
+      }
+    }
+    .img-creative{
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 10px;
+      border: 5px solid #000c24;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-link {
+  color: #bbb;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+  text-decoration: underline;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+  /* Floating Chatbot Icon */
+  .floating-chatbot {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999;
+    border: 3px solid white;
+  }
+
+  .floating-chatbot:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+  }
+
+  .floating-chatbot:active {
+    transform: scale(0.95);
+  }
+
+  .robot-face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    animation: robotBounce 2s infinite;
+  }
+
+  @keyframes robotBounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .floating-chatbot {
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .robot-face {
+      font-size: 2rem;
+    }
+  }
+
+    
+
+  </style>
+</head>
+
+<body>
+
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">SkillConnect</a>
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.about') }}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq-section">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact-section">Contact</a></li>
+        <li class="nav-item">
+         <a href="{{ url_for('main.module_select') }}"><button class="btn-login">Login / Register</button></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <!-- Left Text -->
+        <div class="col-md-6 hero-text">
+          <h1>Empower Your Skills</h1>
+          <p>Join SkillConnect — a platform where students and instructors connect, collaborate, and grow together through interactive skill-sharing workshops.</p>
+        </div>
+        <!-- Right Images -->
+        <div class="col-md-6 text-center">
+          <img src="https://s.w.nunify.com/20/22/Virtual_Online_workshop_ideas_8af88d3e6e.jpg" alt="Student" class="circle-img">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="image-marquee-section py-5">
+  <div class="container-fluid px-0">
+    <div class="marquee-strip d-flex">
+      <!-- Repeat each image block -->
+      <div class="image-box">
+        <img src="https://static.skillshare.com/assets/images/loh/category_carousel/320x400/illustration.webp" alt="Logo 1" />
+        <div class="overlay-text">PRODUCTIVITY</div>
+      </div>
+      <div class="image-box">
+        <img src="https://s44783.pcdn.co/in/wp-content/uploads/sites/3/2022/02/digital-marketing-2.jpg.optimal.jpg" alt="Logo 2" />
+        <div class="overlay-text">UI & UX</div>
+      </div>
+      <div class="image-box">
+        <img src="https://cms-assets.tutsplus.com/cdn-cgi/image/width=630/uploads/users/2659/posts/15638/image-upload/teach_yourself_graphic_design_intro.jpg" alt="Logo 3" />
+        <div class="overlay-text">DESIGNING</div>
+      </div>
+      <div class="image-box">
+        <img src="https://www.format.com/wp-content/uploads/choosing_photography_style_beginner_guide.jpg" alt="Logo 4" />
+        <div class="overlay-text">PHOTOGRAPHY</div>
+      </div>
+      <div class="image-box">
+        <img src="https://menaalliances.com/wp-content/uploads/2016/04/03-Notebook.jpeg" alt="Logo 5" />
+        <div class="overlay-text">FREELANCE</div>
+      </div>
+      <div class="image-box">
+        <img src="https://i.pinimg.com/564x/fd/3d/d0/fd3dd00cbbd09ebded3dffeaed7a093f.jpg" alt="Logo 6" />
+        <div class="overlay-text">ANIMATION</div>
+      </div>
+      <div class="image-box">
+        <img src="https://s44783.pcdn.co/in/wp-content/uploads/sites/3/2022/02/digital-marketing-2.jpg.optimal.jpg" alt="Logo 7" />
+        <div class="overlay-text">MARKETING</div>
+      </div>
+      <div class="image-box">
+        <img src="https://finearttutorials.com/wp-content/uploads/2022/06/types-of-painting.png" alt="Logo 8" />
+        <div class="overlay-text">PAINTING</div>
+      </div>
+
+      <!-- Duplicate for infinite scroll -->
+      <div class="image-box">
+        <img src="https://static.skillshare.com/assets/images/loh/category_carousel/320x400/illustration.webp" alt="Logo 1" />
+        <div class="overlay-text">PRODUCTIVITY</div>
+      </div>
+      <div class="image-box">
+        <img src="https://thumbs.dreamstime.com/b/collaborative-ux-ui-design-session-team-members-sharing-design-ideas-team-members-sharing-discussing-ux-ui-design-ideas-387767226.jpg" alt="Logo 2" />
+        <div class="overlay-text">UI & UX</div>
+      </div>
+      <div class="image-box">
+        <img src="https://cms-assets.tutsplus.com/cdn-cgi/image/width=630/uploads/users/2659/posts/15638/image-upload/teach_yourself_graphic_design_intro.jpg" alt="Logo 3" />
+        <div class="overlay-text">DESIGNING</div>
+      </div>
+      <div class="image-box">
+        <img src="https://www.format.com/wp-content/uploads/choosing_photography_style_beginner_guide.jpg" alt="Logo 4" />
+        <div class="overlay-text">PHOTOGRAPHY</div>
+      </div>
+      <div class="image-box">
+        <img src="https://menaalliances.com/wp-content/uploads/2016/04/03-Notebook.jpeg" alt="Logo 5" />
+        <div class="overlay-text">FREELANCE</div>
+      </div>
+      <div class="image-box">
+        <img src="https://i.pinimg.com/564x/fd/3d/d0/fd3dd00cbbd09ebded3dffeaed7a093f.jpg" alt="Logo 6" />
+        <div class="overlay-text">ANIMATION</div>
+      </div>
+      <div class="image-box">
+        <img src="https://s44783.pcdn.co/in/wp-content/uploads/sites/3/2022/02/digital-marketing-2.jpg.optimal.jpg" alt="Logo 7" />
+        <div class="overlay-text">MARKETING</div>
+      </div>
+      <div class="image-box">
+        <img src="https://finearttutorials.com/wp-content/uploads/2022/06/types-of-painting.png" alt="Logo 8" />
+        <div class="overlay-text">PAINTING</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- How It Works Section -->
+  <section class="how-it-works py-5 text-white">
+    <div class="container">
+      <h2 class="text-center mb-4">How It Works</h2>
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+          <div class="card card-hover h-100 bg-black text-white rounded-3">
+            <img src="https://manage.abea.in/uploads/blog/20211125200502-2021-11-25blognew200331.jpg" class="card-img h-100 object-fit-cover" alt="Step 1">
+            <div class="overlay"></div>
+            <div class="card-body">
+              <h5 class="card-title">Register & Explore</h5>
+              <p class="card-text">Sign up as a student or instructor to access skill-based workshops tailored to your goals.</p>
+              <p class="extra-text">SkillConnect lets you easily discover and filter sessions to suit your interests and schedule.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+          <div class="card card-hover h-100 bg-black text-white rounded-3">
+            <img src="https://www.eventbrite.com/blog/wp-content/uploads/2023/01/libby-penner-8zsBofKrhP8-unsplash-768x513.jpg" class="card-img h-100 object-fit-cover" alt="Step 2">
+            <div class="overlay"></div>
+            <div class="card-body">
+              <h5 class="card-title">Attend or Host Workshops</h5>
+              <p class="card-text">Students join engaging workshops; instructors host and share real-world skills.</p>
+              <p class="extra-text">Our sessions include live interactions, demos, and Q&As for deep learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+          <div class="card card-hover h-100 bg-black text-white rounded-3">
+            <img src="https://fierceinc.com/wp-content/uploads/2023/08/Blog-Images-2-1024x597.png" class="card-img h-100 object-fit-cover" alt="Step 3">
+            <div class="overlay"></div>
+            <div class="card-body">
+              <h5 class="card-title">Grow & Connect</h5>
+              <p class="card-text">Learn new skills, connect with peers, and build your profile on SkillConnect.</p>
+              <p class="extra-text">Track your progress, receive feedback, and showcase your achievements.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Creative Learning Made Easy Section -->
+<section class="py-5 position-relative text-white" style="background-color: #000c24;">
+  <!-- Yellow design (same as hero/how-it-works) -->
+  <div style="position: absolute; top: 0; left: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(0 0, 30% 50%, 0 100%); z-index: 0;"></div>
+  <div style="position: absolute; top: 0; right: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(100% 0, 70% 50%, 100% 100%); z-index: 0;"></div>
+
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row align-items-center">
+      <!-- Left Content -->
+      <div class="col-md-8">
+        <h2 class="display-4 fw-bold mb-4 text-start">
+          Creative Learning Made Easy
+        </h2>
+        <ul class="list-unstyled fs-5">
+          <li class="mb-3">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Join interactive workshops tailored for both beginners and pros.
+          </li>
+          <li class="mb-3">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Unlock new opportunities by mastering real-world skills.
+
+
+          </li>
+          <li class="mb-3">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Follow learning paths designed to help you grow faster and smarter.
+          </li>
+          <li class="mb-3">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Turn your passion into progress through interactive workshops.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Side Illustration (Optional Placeholder for Design/Images) -->
+      <div class="col-md-4 text-center mt-4 mt-md-0">
+        <img src="https://thumbs.dreamstime.com/b/creative-idea-thinking-outstanding-inspiration-brainstorm-imagination-development-light-bulb-human-brain-icon-sign-197641814.jpg" class="img-creative" alt="Learning">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Bootstrap CSS (include in <head>) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Bootstrap CSS (in <head>) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--faq section-->
+<section id="faq-section" class="py-5 text-white position-relative" style="background-color: #000c24; overflow: hidden;">
+
+  
+  <!-- Yellow design (same as hero/how-it-works) -->
+  <div style="position: absolute; top: 0; left: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(0 0, 30% 50%, 0 100%); z-index: 0;"></div>
+  <div style="position: absolute; top: 0; right: 0; width: 100px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(100% 0, 70% 50%, 100% 100%); z-index: 0;"></div>
+
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold">Frequently Asked Questions</h2>
+      <p class="fs-5 text-light">Clear your doubts – Here are the most common queries we answer.</p>
+    </div>
+
+    <div class="accordion" id="faqAccordion">
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+            What is SkillConnect and how does it work?
+          </button>
+        </h2>
+        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            SkillConnect is a learning platform connecting learners to creative skill-based classes guided by professionals.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+            Are the courses beginner-friendly?
+          </button>
+        </h2>
+        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Yes! We offer courses for all levels – from absolute beginners to experienced professionals.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq3">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+            Are there any free courses available?
+          </button>
+        </h2>
+        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Yes, we provide a variety of free courses so you can explore different subjects before committing to advanced content.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq4">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+            What subjects can I explore on SkillConnect?
+          </button>
+        </h2>
+        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            From graphic design and photography to web development and marketing — SkillConnect covers a wide range of creative fields.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq5">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+            How can I track my learning progress?
+          </button>
+        </h2>
+        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            You can track your progress with our integrated learning dashboard and visual milestones.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item mb-3 rounded-4 border-0 overflow-hidden">
+        <h2 class="accordion-header" id="faq6">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6">
+            How often are new courses added?
+          </button>
+        </h2>
+        <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            We add fresh, high-quality courses every week to keep up with the latest industry trends and skills.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Advanced Footer for SkillConnect -->
+<footer id="contact-section" class="footer-custom text-white pt-5 pb-4 position-relative" style="background-color: #000001;">
+
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Logo and About -->
+      <div class="col-md-4">
+        <h3 class="fw-bold mb-3">SkillConnect</h3>
+        <p class="text-light">
+          Your one-stop platform to discover creative workshops, connect with experts, and elevate your skills.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="text-warning fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-warning fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-warning fs-5"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-warning fs-5"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5 class="text-warning">Quick Links</h5>
+        <ul class="list-unstyled mt-3">
+          <li><a href="#" class="footer-link">Home</a></li>
+          <li><a href="#" class="footer-link">Workshops</a></li>
+          <li><a href="#" class="footer-link">About</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-md-3">
+        <h5 class="text-warning">Popular Categories</h5>
+        <ul class="list-unstyled mt-3">
+          <li><a href="#" class="footer-link">Design & UI</a></li>
+          <li><a href="#" class="footer-link">Coding Bootcamps</a></li>
+          <li><a href="#" class="footer-link">Music & Production</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="text-warning">Contact Us</h5>
+        <ul class="list-unstyled mt-3 text-light">
+          <li><i class="bi bi-envelope-fill me-2"></i> skillconnect@gmail.com</li>
+          <li><i class="bi bi-telephone-fill me-2"></i> +91 98765 43210</li>
+          <li><i class="bi bi-geo-alt-fill me-2"></i> Hyderabad, India</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="border-light mt-4" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3">
+      <p class="mb-0 text-secondary">&copy; 2025 SkillConnect. All rights reserved.</p>
+      <ul class="list-inline mb-0">
+        <li class="list-inline-item"><a href="#" class="footer-link small">Privacy Policy</a></li>
+        <li class="list-inline-item"><a href="#" class="footer-link small">Terms of Use</a></li>
+        <li class="list-inline-item"><a href="#" class="footer-link small">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Left and right background curves -->
+  <div style="position: absolute; top: 0; left: 0; width: 80px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(0 0, 30% 50%, 0 100%); z-index: 0;"></div>
+  <div style="position: absolute; top: 0; right: 0; width: 80px; height: 100%; background: linear-gradient(to bottom, #e6b800, #ffd700); opacity: 0.3; clip-path: polygon(100% 0, 70% 50%, 100% 100%); z-index: 0;"></div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+
+<!-- Floating Chatbot Button -->
+<a href="{{ url_for('main.chatbot_page') }}" class="floating-chatbot" title="Chat with SkillConnect Bot">
+  <div class="robot-face">🤖</div>
+</a>
+</body>
+</html>

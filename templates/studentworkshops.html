@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Workshops</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      padding-top: 80px;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #ffc107;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-btn:hover {
+      color: #ffffff;
+    }
+
+    .dropdown-container {
+      position: absolute;
+      top: 20px;
+      z-index: 1000;
+    }
+
+    .left-dropdown {
+      left: 80px;
+    }
+
+    .right-dropdown {
+      right: 20px;
+    }
+
+    .dropdown-toggle {
+      background-color: #ffc107;
+      color: #000;
+      font-weight: 500;
+    }
+
+    .dropdown-menu {
+      background-color: #1a1a40;
+    }
+
+    .dropdown-item {
+      color: #fff;
+    }
+
+    .dropdown-item:hover {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .search-bar-container {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      padding: 0 15px;
+    }
+
+    .video-card {
+      background-color: #1a1a40;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: white;
+    }
+
+    .video-info {
+      padding: 16px;
+    }
+
+    .video-title {
+      color: #ffc107;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .video-desc {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .workshop-details {
+      font-size: 13px;
+      color: #bbb;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #2e3b55;
+    }
+
+    .workshop-details div {
+      margin: 4px 0;
+    }
+
+    .btn-enroll {
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      margin-top: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-enroll:hover {
+      background-color: #e0a800;
+      color: black;
+      text-decoration: none;
+    }
+
+    .btn-enroll:disabled {
+      background-color: #555;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .enrolled-badge {
+      display: inline-block;
+      background-color: #28a745;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 12px;
+      font-weight: 600;
+      width: 100%;
+      text-align: center;
+    }
+
+    .no-workshops {
+      text-align: center;
+      color: #bbb;
+      padding: 40px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="{{ url_for('student.dashboard') }}" class="home-btn">
+    <i class="bi bi-house-fill"></i>
+  </a>
+
+  <div class="dropdown-container left-dropdown">
+    <div class="dropdown">
+      <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+        Categories
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" onclick="filterCategory('all')">All</a></li>
+        <li><a class="dropdown-item" onclick="filterCategory('Python')">Python</a></li>
+        <li><a class="dropdown-item" onclick="filterCategory('Web Development')">Web Development</a></li>
+        <li><a class="dropdown-item" onclick="filterCategory('UI/UX')">UI/UX Design</a></li>
+        <li><a class="dropdown-item" onclick="filterCategory('Photography')">Photography</a></li>
+        <li><a class="dropdown-item" onclick="filterCategory('Marketing')">Marketing</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dropdown-container right-dropdown">
+    <div class="dropdown">
+      <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+        Level
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" onclick="filterLevel('all')">All Levels</a></li>
+        <li><a class="dropdown-item" onclick="filterLevel('beginner')">Beginner</a></li>
+        <li><a class="dropdown-item" onclick="filterLevel('intermediate')">Intermediate</a></li>
+        <li><a class="dropdown-item" onclick="filterLevel('advanced')">Advanced</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="search-bar-container">
+    <form class="d-flex" onsubmit="event.preventDefault(); searchWorkshops();">
+      <input class="form-control me-2" type="search" id="searchInput" placeholder="Search workshops...">
+      <button class="btn btn-warning" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <div class="row g-4" id="videoGrid">
+      {% if workshops %}
+        {% for workshop in workshops %}
+          <div class="col-md-4 video-card-wrapper" data-category="{{ workshop.category }}" data-level="{{ workshop.level }}">
+            <div class="video-card">
+              <div class="video-thumbnail">
+                <i class="bi bi-play-circle"></i>
+              </div>
+              <div class="video-info">
+                <h5 class="video-title">{{ workshop.title }}</h5>
+                <p class="video-desc">{{ workshop.description[:80] }}...</p>
+                
+                <div class="workshop-details">
+                  <div><strong>Duration:</strong> {{ workshop.duration }}</div>
+                  <div><strong>Level:</strong> {{ workshop.level | title }}</div>
+                  <div><strong>Type:</strong> {{ workshop.session_type | title }}</div>
+                  <div><strong>Instructor:</strong> {{ workshop.instructor.name }}</div>
+                </div>
+
+                <!-- SIMPLIFIED FLOW -->
+                {% if workshop.id in enrolled_ids %}
+                  <!-- Already Enrolled - Show Video Button -->
+                  {% if workshop.video_link %}
+                    <a href="{{ workshop.video_link }}" target="_blank" class="btn-enroll">
+                      <i class="bi bi-play-fill"></i> Watch Video
+                    </a>
+                  {% else %}
+                    <button class="btn-enroll" disabled>
+                      <i class="bi bi-alert-circle"></i> No Video Available
+                    </button>
+                  {% endif %}
+                {% else %}
+                  <!-- Not Enrolled - Show Enroll Button -->
+                  <form action="{{ url_for('student.enroll_workshop', workshop_id=workshop.id) }}" method="POST" style="width: 100%; margin-top: 12px;">
+                    <button type="submit" class="btn-enroll">
+                      <i class="bi bi-plus-circle"></i> Enroll Now
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-12">
+          <p class="no-workshops">No workshops available yet. Check back soon!</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let currentCategory = 'all';
+    let currentLevel = 'all';
+
+    function filterCategory(category) {
+      currentCategory = category;
+      applyFilters();
+    }
+
+    function filterLevel(level) {
+      currentLevel = level;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const cards = document.querySelectorAll('.video-card-wrapper');
+      cards.forEach(card => {
+        const matchesCategory = currentCategory === 'all' || card.dataset.category === currentCategory;
+        const matchesLevel = currentLevel === 'all' || card.dataset.level === currentLevel;
+        card.style.display = (matchesCategory && matchesLevel) ? 'block' : 'none';
+      });
+    }
+
+    function searchWorkshops() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".video-card-wrapper");
+      cards.forEach(card => {
+        const title = card.querySelector(".video-title").textContent.toLowerCase();
+        const desc = card.querySelector(".video-desc").textContent.toLowerCase();
+        const matchesText = title.includes(input) || desc.includes(input);
+        card.style.display = matchesText ? 'block' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
